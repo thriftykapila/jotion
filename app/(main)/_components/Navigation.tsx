@@ -17,8 +17,12 @@ import { api } from "@/convex/_generated/api";
 import { toast } from "sonner";
 import { DocumentList } from "./DocumentList";
 import { TrashBox } from "./TrashBox";
+import { useSearch } from "@/hooks/use-search";
+import { useSettings } from "@/hooks/use-settings";
 
 export const Navigation = () => {
+  const search = useSearch()
+  const settings = useSettings()
   const isMobile = useMediaQuery("(max-width: 768px)");
   const pathname = usePathname();
 
@@ -141,12 +145,12 @@ export const Navigation = () => {
             label="Search"
             icon={Search}
             isSearch
-            // onClick={search.onOpen}
+            onClick={search.onOpen}
           />
           <Item
             label="Settings"
             icon={Settings}
-            // onClick={settings.onOpen}
+            onClick={settings.onOpen}
           />
           <Item
             onClick={handleCreate}
